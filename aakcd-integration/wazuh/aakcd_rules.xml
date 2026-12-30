@@ -1,0 +1,42 @@
+<!--
+  AAKCD custom rules: the ONLY rule file the team installs.
+  It turns each line any AAKCD agent writes into a Wazuh alert, with a level
+  that matches the alert's severity. It covers all five agents, so agents
+  must not ship their own rule files (recon's old 100100-100104 clashed with
+  these IDs, and delivery's 100210-100214 matched the same alerts).
+
+  Install: Wazuh dashboard > Server management > Rules > Manage rules files >
+  Custom rules > local_rules.xml. Paste the group below, keep any existing
+  rules, save, then restart the manager.
+
+  Rule IDs 100100-100199 are reserved for AAKCD.
+-->
+<group name="aakcd,">
+
+  <!-- Any JSON line with a stage and a severity is one of our team's alerts (LOW) -->
+  <rule id="100100" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="stage">\.+</field>
+    <field name="severity">\.+</field>
+    <description>AAKCD $(stage) alert (low): $(description)</description>
+  </rule>
+
+  <rule id="100101" level="6">
+    <if_sid>100100</if_sid>
+    <field name="severity">^MEDIUM$</field>
+    <description>AAKCD $(stage) alert (medium): $(description)</description>
+  </rule>
+
+  <rule id="100102" level="10">
+    <if_sid>100100</if_sid>
+    <field name="severity">^HIGH$</field>
+    <description>AAKCD $(stage) alert (high): $(description)</description>
+  </rule>
+
+  <rule id="100103" level="12">
+    <if_sid>100100</if_sid>
+    <field name="severity">^CRITICAL$</field>
+    <description>AAKCD $(stage) alert (critical): $(description)</description>
+  </rule>
+
+</group>

@@ -1,0 +1,11 @@
+<!--
+  Add inside the <ossec_config> block of /var/ossec/etc/ossec.conf on
+  each victim, then: sudo systemctl restart wazuh-agent
+
+  Every AAKCD agent appends one JSON alert per line to this file
+  (shared/emit.py), and the Wazuh agent ships each new line to the manager.
+-->
+<localfile>
+  <log_format>json</log_format>
+  <location>/var/log/aakcd/alerts.json</location>
+</localfile>
